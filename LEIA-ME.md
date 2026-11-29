@@ -53,3 +53,50 @@ cotação em reais na linha do ativo, na Posição. Renda fixa e caixa seguem pe
 Quando houver uma versão nova, substitua os arquivos no repositório (Add file → Upload files,
 sobrescrevendo). O app abre sempre a versão mais nova quando há internet; se o celular
 guardar a versão antiga, feche e abra o app de novo.
+
+## 6. Sincronizar a aba Casa entre os dois celulares
+
+Cada celular tem o seu app, com dados individuais (Início, Entradas, Despesas, Investimentos e Agenda).
+Só a aba **Casa** é compartilhada: despesas da casa, pagamentos marcados, nomes e regra de divisão.
+Para isso, o casal usa um pequeno banco gratuito do Google (Firebase Realtime Database).
+
+**Preparar o banco (uma vez só, em um dos celulares ou no computador)**
+1. Entre em console.firebase.google.com com uma conta Google e clique em **Criar um projeto**
+   (por exemplo `moneta-casa`). Pode desativar o Google Analytics.
+2. No menu **Criação (Build) → Realtime Database**, clique em **Criar banco de dados**, escolha a
+   localização e **Iniciar no modo bloqueado**.
+3. Na aba **Regras**, apague o conteúdo, cole o texto abaixo e clique em **Publicar**:
+
+```
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "c": {
+      "$code": {
+        ".read": "$code.length >= 24",
+        ".write": "$code.length >= 24"
+      }
+    }
+  }
+}
+```
+4. Na aba **Dados**, copie o endereço do banco, algo como
+   `https://moneta-casa-default-rtdb.firebaseio.com`.
+
+**Conectar os celulares**
+1. No 1º celular: aba **Casa** → no fim da página, **Sincronizar com parceiro(a)** → **Criar casal**.
+   Cole o endereço do banco, confira os dois nomes e toque em **Criar e gerar código**.
+2. Copie o código gerado (botão **Copiar código**) e envie ao outro celular por mensagem.
+3. No 2º celular: aba **Casa** → **Entrar com código**, cole o mesmo endereço e o código.
+
+Depois disso, o que for lançado, editado, pago ou excluído na aba Casa de um celular aparece no outro.
+O app sincroniza ao abrir, a cada poucos segundos com o app aberto e logo após cada alteração.
+Sem internet, o app guarda as mudanças e envia quando a conexão voltar.
+
+**Cuidados**
+- Quem tiver o endereço do banco **e** o código consegue ver e alterar os dados da Casa. Não compartilhe o código.
+- O código tem 28 caracteres aleatórios e as regras acima impedem listar os dados de outros códigos.
+- Se duas pessoas editarem o mesmo lançamento ao mesmo tempo, vale a edição mais recente.
+- Para trocar o código, toque em **Desconectar** e crie o casal de novo.
+- A sincronização só funciona no app instalado (GitHub Pages), não na versão aberta dentro do Claude.
