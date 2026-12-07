@@ -94,6 +94,14 @@ Depois disso, o que for lançado, editado, pago ou excluído na aba Casa de um c
 O app sincroniza ao abrir, a cada poucos segundos com o app aberto e logo após cada alteração.
 Sem internet, o app guarda as mudanças e envia quando a conexão voltar.
 
+
+**Divisão pela renda (automática)**
+Na aba Casa, no ícone de ajustes ao lado de Resultado/Divisão, escolha **Pela renda**. O app soma as
+**Entradas** que cada um registrou em cada mês e divide as despesas da casa na proporção. Para isso, cada
+celular envia ao banco só o **total mensal das suas entradas** (sem descrições nem valores individuais) e o outro
+celular usa esse total no cálculo. Se o(a) parceiro(a) ainda não tiver entradas no mês, a divisão fica 50% / 50%.
+Sem a sincronização ligada, o app pede a entrada mensal do(a) parceiro(a) para fazer a conta.
+
 **Cuidados**
 - Quem tiver o endereço do banco **e** o código consegue ver e alterar os dados da Casa. Não compartilhe o código.
 - O código tem 28 caracteres aleatórios e as regras acima impedem listar os dados de outros códigos.
